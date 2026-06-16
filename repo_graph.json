@@ -1,0 +1,39 @@
+{
+  "dependencies": [],
+  "files": {
+    "scan_repo.py": {
+      "imports": [
+        "ast",
+        "json",
+        "os",
+        "sys",
+        "typing"
+      ],
+      "symbols": [
+        "build_dependency_graph",
+        "candidate",
+        "content",
+        "dependencies",
+        "extract_symbols_and_imports",
+        "files_data",
+        "full_path",
+        "graph",
+        "imports",
+        "key",
+        "main",
+        "module_name",
+        "module_to_file",
+        "parts",
+        "py_files",
+        "rel_path",
+        "repo_path",
+        "resolve_import_to_file",
+        "resolved",
+        "seen",
+        "symbols",
+        "tree",
+        "unique_deps"
+      ]
+    }
+  }
+}
