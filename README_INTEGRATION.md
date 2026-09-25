@@ -1,6 +1,8 @@
-# Integrazione con llama.cpp (P40)
+# Integrazione con llama.cpp (esempio)
 
-Questo documento descrive come utilizzare lo script `run_llama.sh` per caricare il contesto token‑budgeted generato da archex in llama.cpp eseguito sulla GPU NVIDIA Tesla P40 (CUDA1) tramite il backend BeeLLama.
+> Questa è documentazione di un esempio di setup, non verificata automaticamente: `run_llama.sh` non è coperto da GPU/hardware reali in CI (vedi TEST_INSTRUCTIONS.md e i test in `tests/test_run_llama.py`, che coprono solo la validazione degli argomenti). I riferimenti a GPU, server e modelli specifici sono solo esempi da adattare al proprio ambiente.
+
+Questo documento descrive come utilizzare lo script `run_llama.sh` per caricare il contesto token‑budgeted generato da archex in llama.cpp, usando come esempio una GPU NVIDIA Tesla P40 tramite un backend HTTP-compatibile ("BeeLLama" nell'esempio).
 
 ## Prerequisiti
 
@@ -58,11 +60,10 @@ Lo script stamperà un'anteprima del prompt e poi mostrerà la risposta del mode
 - **Offload GPU**: utilizzare `--n-gpu-layers` nel server BeeLLama per bilanciare carico tra GPU e CPU. Iniziare con un valore conservativo (es. 20) e aumentare finché non si verificano errori di memoria.
 - **Quantizzazione**: utilizzare modelli quantizzati (IQ4_XS, Q5_K_M, ecc.) per ridurre ulteriormente l'uso di VRAM.
 
-## Note sulla privacy e pubblicabilità
+## Note sulla configurazione
 
-- Questo script e README non contengono path assoluti del sistema locale, né dati personali.
-- Tutte le configurazioni sono gestite tramite variabili d'ambiente o file di configurazione esterni.
-- Per condividere pubblicamente, rimuovere eventuali file di modello e sostituire i path con placeholder o istruzioni per l'utente.
+- Tutte le configurazioni sono gestite tramite variabili d'ambiente (vedi tabella sopra), nessun path è hardcoded nello script.
+- I valori di esempio (GPU P40, porta 8090, nome "BeeLLama") descrivono una possibile configurazione, non un requisito: `run_llama.sh` funziona con qualunque server compatibile con l'API `/completion` di llama.cpp o con il client CLI `llama-cli`.
 
 ## Troubleshooting
 

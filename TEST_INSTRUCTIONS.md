@@ -1,6 +1,6 @@
-# Test Manual e Checklist GPU per archex
+# Test Manuale e Checklist GPU per archex
 
-Questo documento descrive i passi per verificare la correttezza del contesto generato da archex e per testare l'inferenza sulla GPU libera (P40).
+> Il flusso principale (`scan_repo.py` -> `budget.py`) ha ora una suite automatica: `pytest` (vedi README.md). Questo documento copre solo i passi manuali opzionali che i test automatici non coprono, in particolare l'integrazione con llama.cpp, che dipende da hardware e servizi esterni non disponibili in CI.
 
 ## Prerequisiti
 
@@ -20,8 +20,6 @@ Verificare la presenza dei file essenziali:
 - [ ] `budget.py`
 - [ ] `run_llama.sh`
 - [ ] `README.md`
-- [ ] `PROGRESS.md`
-- [ ] `TASK.md`
 
 ### 2. Esecuzione dello Scanner su un Repository di Test
 
@@ -138,11 +136,3 @@ Segnare ogni punto completato:
 - Questo documento evita di includere path assoluti del sistema locale. Tutti i riferimenti ai file sono relativi alla directory del progetto.
 - Per configurazioni che richiedono path (es. modello GGUF), utilizzare variabili d'ambiente o path relativi.
 - Non includere informazioni personali, API key o token in chiaro.
-
-## Aggiornamento dello Stato di Avanzamento
-
-Una volta completata questa fase, aggiornare il file `PROGRESS.md` nella radice del progetto aggiungendo la riga:
-
-```
-✅ Fase 5/6 — Test manuale e checklist GPU: completata (2026-06-16)
-```

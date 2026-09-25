@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "archex"
+version = "0.1.0"
+description = "Deterministic, token-budgeted repository context for code agents"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [{ name = "Silvio Chessari" }]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[project.scripts]
+archex-scan = "scan_repo:main"
+archex-budget = "budget:main"
+
+[tool.setuptools]
+py-modules = ["scan_repo", "budget"]
