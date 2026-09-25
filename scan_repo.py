@@ -4,9 +4,9 @@ scan_repo.py: Scan a repository for Python files, extract symbols and imports,
 and build a dependency graph.
 
 Usage:
-    python scan_repo.py [repository_path]
+    python scan_repo.py [repository_path] [output_path]
 
-Outputs a JSON dependency graph to stdout.
+Writes the JSON dependency graph to output_path (default: repo_graph.json).
 """
 
 import ast
@@ -163,15 +163,17 @@ def build_dependency_graph(repo_path: str) -> Dict[str, Any]:
 
 
 def main():
-    if len(sys.argv) > 2:
-        print("Usage: python scan_repo.py [repository_path]", file=sys.stderr)
+    if len(sys.argv) > 3:
+        print("Usage: python scan_repo.py [repository_path] [output_path]", file=sys.stderr)
         sys.exit(1)
 
-    repo_path = sys.argv[1] if len(sys.argv) == 2 else '.'
+    repo_path = sys.argv[1] if len(sys.argv) >= 2 else '.'
+    output_path = sys.argv[2] if len(sys.argv) == 3 else 'repo_graph.json'
     try:
         graph = build_dependency_graph(repo_path)
-        json.dump(graph, sys.stdout, indent=2, sort_keys=True)
-        print()  # newline
+        with open(output_path, 'w', encoding='utf-8') as f:
+            json.dump(graph, f, indent=2, sort_keys=True)
+        print(f"Repository graph written to {output_path}")
     except Exception as e:
         print(f"Error: {e}", file=sys.stderr)
         sys.exit(1)
